@@ -1,0 +1,19 @@
+const dotenv=require('dotenv').config();
+const {db}=require('./db');
+
+const express=require('express');
+
+const book_router=require('./routes/books.routes');
+const loggerMiddleware=require('./middlewares/loggerMiddlewares');
+
+const app=express();
+const PORT=8000;
+
+app.use(express.json());
+app.use(loggerMiddleware);
+
+app.use('/books', book_router);
+
+app.listen(PORT, ()=>{
+    console.log("server startd at Port 8000");
+})
